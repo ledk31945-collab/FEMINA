@@ -80,7 +80,7 @@ class Product(BaseModel):
 class Review(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    product_id: str
+    product_id: Optional[str] = None
     customer_name: str
     rating: int
     comment: str
