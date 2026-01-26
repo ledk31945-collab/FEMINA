@@ -1,34 +1,164 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+.App {
+  min-height: 100vh;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.hero-gradient {
+  background: linear-gradient(135deg, #FCE7F3 0%, #FFFFFF 100%);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.card-hover {
+  transition: all 0.3s ease-out;
 }
 
-.App-link {
-    color: #61dafb;
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.category-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.category-card:hover::before {
+  opacity: 0.8;
+}
+
+.category-card img {
+  transition: transform 0.5s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+.product-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #FAFAFA;
+}
+
+.product-image-wrapper img {
+  transition: transform 0.4s ease;
+}
+
+.product-image-wrapper:hover img {
+  transform: scale(1.08);
+}
+
+.btn-primary {
+  background: #BE185D;
+  color: white;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(190, 24, 93, 0.25);
+}
+
+.btn-primary:hover {
+  background: #9D174D;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(190, 24, 93, 0.35);
+}
+
+.btn-secondary {
+  background: white;
+  color: #BE185D;
+  border: 1px solid rgba(190, 24, 93, 0.2);
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #FCE7F3;
+}
+
+.search-bar {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-bar input {
+  padding: 1rem 1rem 1rem 3rem;
+  border-radius: 9999px;
+  border: 1px solid #E4E4E7;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: #FBCFE8;
+  box-shadow: 0 0 0 3px rgba(251, 207, 232, 0.2);
+}
+
+.rating-stars {
+  color: #FCD34D;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-new {
+  background: #BE185D;
+  color: white;
+}
+
+.badge-processing {
+  background: #F59E0B;
+  color: white;
+}
+
+.badge-completed {
+  background: #10B981;
+  color: white;
+}
+
+.badge-cancelled {
+  background: #6B7280;
+  color: white;
+}
+
+.drop-zone {
+  border: 2px dashed #FBCFE8;
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #FDF2F8;
+}
+
+.drop-zone:hover {
+  border-color: #BE185D;
+  background: #FCE7F3;
+}
+
+.drop-zone.drag-over {
+  border-color: #BE185D;
+  background: #FCE7F3;
+  transform: scale(1.02);
 }
