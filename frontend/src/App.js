@@ -18,10 +18,14 @@ import AdminProducts from '@/pages/admin/AdminProducts';
 import AdminOrders from '@/pages/admin/AdminOrders';
 import AdminCategories from '@/pages/admin/AdminCategories';
 import AdminCoupons from '@/pages/admin/AdminCoupons';
+import AdminReviews from '@/pages/admin/AdminReviews';
 
 // Context
 import { CartProvider } from '@/context/CartContext';
 import { AuthProvider } from '@/context/AuthContext';
+
+// Components
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 function App() {
   return (
