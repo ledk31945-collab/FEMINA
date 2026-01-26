@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Package, ShoppingCart, Tag, LogOut, Grid3x3 } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, Tag, LogOut, Grid3x3, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 
