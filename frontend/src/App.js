@@ -50,7 +50,9 @@ function App() {
               <Route path="/admin/orders" element={<AdminOrders />} />
               <Route path="/admin/categories" element={<AdminCategories />} />
               <Route path="/admin/coupons" element={<AdminCoupons />} />
+              <Route path="/admin/reviews" element={<AdminReviews />} />
             </Routes>
+            <WhatsAppButton />
             <Toaster position="top-center" richColors />
           </div>
         </BrowserRouter>
