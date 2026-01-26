@@ -27,6 +27,11 @@ db = client[os.environ['DB_NAME']]
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
+# Add your routes to the router instead of directly to app
+@api_router.get("/")
+async def root():
+    return {"message": "Femina Glow API", "status": "running"}
+
 # JWT Configuration
 JWT_SECRET = os.environ.get('JWT_SECRET', 'femina-glow-secret-key-2025')
 JWT_ALGORITHM = "HS256"
