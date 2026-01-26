@@ -88,7 +88,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-center space-x-2 text-gray-600 text-sm">
                 <Phone className="w-4 h-4 text-pink-600" />
-                <span>+966 50 123 4567</span>
+                <span dir="ltr">+222 32 76 72 50</span>
               </li>
               <li className="flex items-center space-x-2 text-gray-600 text-sm">
                 <Mail className="w-4 h-4 text-pink-600" />
@@ -96,7 +96,10 @@ const Footer = () => {
               </li>
               <li className="flex items-start space-x-2 text-gray-600 text-sm">
                 <MapPin className="w-4 h-4 text-pink-600 mt-0.5" />
-                <span>الرياض، السعودية</span>
+                <span>نواكشوط، موريتانيا<br />عرفات - كرفور ديسق</span>
+              </li>
+              <li className="text-gray-600 text-sm font-medium">
+                مفتوح 24/7
               </li>
             </ul>
           </div>
