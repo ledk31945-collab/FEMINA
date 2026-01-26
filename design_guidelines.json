@@ -1,0 +1,156 @@
+{
+  "brand_identity": {
+    "name": "Femina Glow",
+    "brand_code": "FG",
+    "core_values": ["Dynamic", "Smart", "Smooth", "Feminine", "Calm"],
+    "target_audience": "Women interested in personal care and beauty products",
+    "emotional_tone": "Elegant, Trustworthy, Serene, Modern"
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Playfair Display, serif",
+      "body": "Manrope, sans-serif",
+      "accent": "Cormorant Garamond, serif"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700,
+      "black": 900
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl tracking-tight leading-none",
+      "h2": "text-4xl md:text-5xl tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body_lg": "text-lg md:text-xl leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "caption": "text-sm tracking-wide uppercase"
+    }
+  },
+  "colors": {
+    "theme": "light",
+    "palette": {
+      "primary": {
+        "DEFAULT": "#FCE7F3",
+        "foreground": "#831843",
+        "hover": "#FBCFE8"
+      },
+      "secondary": {
+        "DEFAULT": "#FDF2F8",
+        "foreground": "#9D174D"
+      },
+      "accent": {
+        "DEFAULT": "#BE185D",
+        "foreground": "#FFFFFF"
+      },
+      "background": "#FFFFFF",
+      "surface": "#FAFAFA",
+      "text": {
+        "primary": "#18181B",
+        "secondary": "#52525B",
+        "muted": "#A1A1AA"
+      },
+      "border": "#E4E4E7"
+    },
+    "gradients": {
+      "hero": "bg-gradient-to-r from-pink-50 to-white",
+      "card": "bg-gradient-to-b from-white to-pink-50/30"
+    }
+  },
+  "layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "py-24 md:py-32",
+      "element_gap": "gap-6 md:gap-12"
+    },
+    "grid_system": {
+      "bento": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6",
+      "product_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+    },
+    "border_radius": {
+      "default": "rounded-2xl",
+      "button": "rounded-full",
+      "card": "rounded-xl"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-accent text-white hover:bg-accent/90 rounded-full px-8 py-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5",
+      "secondary": "bg-white text-accent border border-accent/20 hover:bg-pink-50 rounded-full px-8 py-3 transition-all duration-300",
+      "ghost": "text-accent hover:bg-pink-50 rounded-full px-6 py-2 transition-colors"
+    },
+    "cards": {
+      "product": "group relative bg-white rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg border border-transparent hover:border-pink-100",
+      "category": "relative overflow-hidden rounded-2xl aspect-[4/5] group cursor-pointer"
+    },
+    "inputs": {
+      "default": "bg-white border-gray-200 focus:border-pink-300 focus:ring-pink-100 rounded-lg px-4 py-3 transition-all"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "soft": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+      "hover": "shadow-[0_8px_30px_rgb(0,0,0,0.08)]"
+    },
+    "glassmorphism": "backdrop-blur-xl bg-white/70 border border-white/20 shadow-sm",
+    "textures": "bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]"
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover_effects": "hover:-translate-y-1 hover:shadow-lg",
+    "libraries": ["framer-motion", "lenis"]
+  },
+  "assets": {
+    "images": {
+      "hero": {
+        "url": "https://images.unsplash.com/photo-1755034074327-9dcbdaf36981?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Confident woman with healthy red hair in natural light",
+        "category": "hero"
+      },
+      "products": [
+        {
+          "url": "https://images.unsplash.com/photo-1747858989102-cca0f4dc4a11?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Minimalist Ela De Pure Shampoo Bottle",
+          "category": "product_detail"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1749856727296-481414df24e5?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Shampoo and Conditioner Set on Wooden Shelf",
+          "category": "product_set"
+        },
+        {
+          "url": "https://images.pexels.com/photos/13573919/pexels-photo-13573919.jpeg",
+          "alt": "Pink Background Product Shot",
+          "category": "product_pink"
+        }
+      ],
+      "textures": [
+        {
+          "url": "https://images.unsplash.com/photo-1641655308941-d5356b9875a2?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "alt": "Soft Pink Comforter Texture",
+          "category": "background_texture"
+        }
+      ]
+    },
+    "icons": "lucide-react"
+  },
+  "instructions_to_main_agent": [
+    "Implement a 'Light' theme by default, focusing on soft pinks and ample white space.",
+    "Use 'Playfair Display' for all headings to establish the brand's elegance.",
+    "Ensure the 'Add to Cart' flow is seamless and quick, possibly with a slide-over cart.",
+    "The Admin Dashboard must be responsive and use a cleaner, denser grid than the marketing pages.",
+    "Use the provided image URLs for the respective sections. Do not use placeholders.",
+    "Implement 'Lenis' for smooth scrolling to give a premium feel.",
+    "For the 'Category' section, use a Bento Grid layout (asymmetric grid).",
+    "Ensure all interactive elements have 'data-testid' attributes."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'AI slop' designs; prioritize unique layouts and typography.",
+    "Do not use gradients for dark colors.",
+    "Use glassmorphism for floating elements like the navbar.",
+    "Ensure high contrast for text readability (APCA standards).",
+    "Add micro-interactions to all buttons and links.",
+    "Use 'sonner' for toast notifications."
+  ]
+}
