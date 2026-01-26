@@ -25,6 +25,7 @@ const AdminSidebar = ({ active }) => {
     { id: 'orders', label: 'الطلبات', icon: ShoppingCart, path: '/admin/orders' },
     { id: 'categories', label: 'الفئات', icon: Grid3x3, path: '/admin/categories' },
     { id: 'coupons', label: 'الكوبونات', icon: Tag, path: '/admin/coupons' },
+    { id: 'reviews', label: 'التقييمات', icon: Star, path: '/admin/reviews' },
   ];
 
   return (
