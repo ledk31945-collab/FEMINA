@@ -70,7 +70,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-bold mb-1">الهاتف</h3>
-                  <p className="text-gray-600">+966 50 123 4567</p>
+                  <p className="text-gray-600" dir="ltr">+222 32 76 72 50</p>
                 </div>
               </div>
 
@@ -90,7 +90,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-bold mb-1">العنوان</h3>
-                  <p className="text-gray-600">الرياض، المملكة العربية السعودية</p>
+                  <p className="text-gray-600">نواكشوط، موريتانيا<br />عرفات - كرفور ديسق</p>
                 </div>
               </div>
             </div>
@@ -98,8 +98,8 @@ const Contact = () => {
             <div className="mt-12 p-6 bg-gradient-to-br from-pink-50 to-white rounded-2xl border border-pink-100">
               <h3 className="font-bold text-lg mb-3">ساعات العمل</h3>
               <div className="space-y-2 text-gray-600">
-                <p>السبت - الخميس: 9:00 ص - 9:00 م</p>
-                <p>الجمعة: مغلق</p>
+                <p className="font-medium text-green-600">مفتوح 24/7</p>
+                <p className="text-sm">نحن في خدمتك على مدار الساعة</p>
               </div>
             </div>
           </motion.div>
