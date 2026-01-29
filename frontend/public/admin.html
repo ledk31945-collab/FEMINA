@@ -896,14 +896,14 @@
                             ${(order.items || []).map(item => `
                                 <div style="display: flex; justify-content: space-between; padding: 8px 0;">
                                     <span>${item.product_name || item.nameAr} × ${item.quantity}</span>
-                                    <span>${(item.price * item.quantity).toFixed(2)} ر.س</span>
+                                    <span>${(item.price * item.quantity).toFixed(2)} MUR</span>
                                 </div>
                             `).join('')}
                         </div>
                         <div><strong>العنوان:</strong> ${order.address}</div>
                         ${order.notes ? `<div style="margin-top: 10px;"><strong>ملاحظات:</strong> ${order.notes}</div>` : ''}
                         <div style="font-size: 20px; font-weight: bold; color: #BE185D; margin-top: 15px;">
-                            الإجمالي: ${order.total.toFixed(2)} ر.س
+                            الإجمالي: ${order.total.toFixed(2)} MUR
                         </div>
                     </div>
                 `).join('');
