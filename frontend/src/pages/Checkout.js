@@ -29,30 +29,86 @@ const Checkout = () => {
 
     try {
       const orderData = {
-        customer_name: form.customer_name,
+        customerName: form.customer_name,
         phone: form.phone,
         address: form.address,
         notes: form.notes,
         items: cart.map(item => ({
-          product_id: item.id,
-          product_name: item.name_ar,
+          id: item.id,
+          nameAr: item.name_ar,
+          name: item.name,
           price: item.price,
           quantity: item.quantity
         })),
         subtotal: getSubtotal(),
         discount: getDiscount(),
         total: getTotal(),
-        coupon_code: coupon?.code || null,
-        status: 'new'
+        coupon: coupon?.code || null,
+        status: 'new',
+        date: new Date().toISOString()
       };
 
-      await api.post('/orders', orderData);
+      // Save order to localStorage
+      const orders = JSON.parse(localStorage.getItem('feminaOrders') || '[]');
+      orders.push(orderData);
+      localStorage.setItem('feminaOrders', JSON.stringify(orders));
+
+      // Also save to backend API
+      try {
+        await api.post('/orders', {
+          customer_name: form.customer_name,
+          phone: form.phone,
+          address: form.address,
+          notes: form.notes,
+          items: cart.map(item => ({
+            product_id: item.id,
+            product_name: item.name_ar,
+            price: item.price,
+            quantity: item.quantity
+          })),
+          subtotal: getSubtotal(),
+          discount: getDiscount(),
+          total: getTotal(),
+          coupon_code: coupon?.code || null,
+          status: 'new'
+        });
+      } catch (apiError) {
+        console.log('Backend API not available, order saved locally');
+      }
+
+      // Prepare WhatsApp message
+      const phoneNumber = '22232767250';
+      let message = `*طلب جديد من Femina Glow* 🌸\n\n`;
+      message += `*الاسم:* ${form.customer_name}\n`;
+      message += `*رقم الهاتف:* ${form.phone}\n`;
+      message += `*العنوان:* ${form.address}\n`;
+      if (form.notes) {
+        message += `*ملاحظات:* ${form.notes}\n`;
+      }
+      message += `\n*المنتجات:*\n`;
+      
+      cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name_ar} × ${item.quantity} = ${(item.price * item.quantity).toFixed(2)} ر.س\n`;
+      });
+      
+      message += `\n*المجموع الجزئي:* ${getSubtotal().toFixed(2)} ر.س\n`;
+      if (coupon) {
+        message += `*الخصم (${coupon.code}):* -${getDiscount().toFixed(2)} ر.س\n`;
+      }
+      message += `*الإجمالي:* ${getTotal().toFixed(2)} ر.س\n\n`;
+      message += `شكراً لتسوقك معنا! 💕`;
+
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
       setOrderPlaced(true);
       toast.success('تم إرسال طلبك بنجاح!');
+      
+      // Redirect to WhatsApp after 2 seconds
       setTimeout(() => {
+        window.open(whatsappUrl, '_blank');
         clearCart();
         navigate('/');
-      }, 3000);
+      }, 2000);
     } catch (error) {
       console.error('Error placing order:', error);
       toast.error('حدث خطأ في إرسال الطلب');
