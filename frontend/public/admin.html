@@ -285,6 +285,69 @@
         }
 
         .status-new { background: #FEE2E2; color: #991B1B; }
+        .status-completed { background: #D1FAE5; color: #065F46; }
+        .status-processing { background: #FEF3C7; color: #92400E; }
+        .status-incomplete { background: #FEE2E2; color: #991B1B; }
+        .status-cancelled { background: #E5E7EB; color: #374151; }
+
+        .status-select {
+            padding: 8px 12px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            background: white;
+        }
+
+        .review-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-pin {
+            padding: 6px 12px;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-pin:hover {
+            background: #2563EB;
+        }
+
+        .btn-pin.pinned {
+            background: #F59E0B;
+        }
+
+        .btn-delete-review {
+            padding: 6px 12px;
+            background: #EF4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-delete-review:hover {
+            background: #DC2626;
+        }
+
+        .pinned-badge {
+            display: inline-block;
+            background: #F59E0B;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            margin-right: 8px;
+        }
 
         .modal {
             display: none;
