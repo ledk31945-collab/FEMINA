@@ -132,7 +132,7 @@ const AdminCoupons = () => {
                       </div>
                       {coupon.min_purchase > 0 && (
                         <div>
-                          <span className="font-medium">حد أدنى:</span> {coupon.min_purchase} ر.س
+                          <span className="font-medium">حد أدنى:</span> {coupon.min_purchase} MUR
                         </div>
                       )}
                       {coupon.max_uses > 0 && (
@@ -191,7 +191,7 @@ const AdminCoupons = () => {
                 />
               </div>
               <div>
-                <Label>الحد الأدنى للشراء (ر.س)</Label>
+                <Label>الحد الأدنى للشراء (MUR)</Label>
                 <Input
                   type="number"
                   step="0.01"

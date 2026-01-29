@@ -102,8 +102,8 @@ const CategoryPage = () => {
                   data-testid="price-slider"
                 />
                 <div className="flex justify-between text-sm text-gray-600">
-                  <span>{priceRange[0]} ر.س</span>
-                  <span>{priceRange[1]} ر.س</span>
+                  <span>{priceRange[0]} MUR</span>
+                  <span>{priceRange[1]} MUR</span>
                 </div>
               </div>
             </div>
@@ -149,7 +149,7 @@ const CategoryPage = () => {
                               <span className="text-xs text-gray-400">({product.reviews_count})</span>
                             </div>
                           )}
-                          <p className="text-xl font-bold text-pink-600">{product.price} ر.س</p>
+                          <p className="text-xl font-bold text-pink-600">{product.price} MUR</p>
                         </div>
                       </div>
                     </Link>

@@ -83,7 +83,7 @@ const AdminOrders = () => {
                   </div>
                   <div className="flex items-center gap-3">
                     {getStatusBadge(order.status)}
-                    <p className="text-xl font-bold text-pink-600">{order.total.toFixed(2)} ر.س</p>
+                    <p className="text-xl font-bold text-pink-600">{order.total.toFixed(2)} MUR</p>
                   </div>
                 </div>
 
@@ -104,14 +104,14 @@ const AdminOrders = () => {
                     {order.items.map((item, idx) => (
                       <div key={idx} className="flex justify-between text-sm">
                         <span>{item.product_name} x{item.quantity}</span>
-                        <span>{(item.price * item.quantity).toFixed(2)} ر.س</span>
+                        <span>{(item.price * item.quantity).toFixed(2)} MUR</span>
                       </div>
                     ))}
                   </div>
                   {order.coupon_code && (
                     <div className="flex justify-between text-sm text-green-600 mt-2">
                       <span>كوبون ({order.coupon_code})</span>
-                      <span>-{order.discount.toFixed(2)} ر.س</span>
+                      <span>-{order.discount.toFixed(2)} MUR</span>
                     </div>
                   )}
                 </div>

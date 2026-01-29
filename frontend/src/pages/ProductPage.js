@@ -137,7 +137,7 @@ const ProductPage = () => {
             )}
 
             <div className="mb-8">
-              <p className="text-5xl font-bold text-pink-600 mb-2" data-testid="product-price">{product.price} ر.س</p>
+              <p className="text-5xl font-bold text-pink-600 mb-2" data-testid="product-price">{product.price} MUR</p>
             </div>
 
             {/* Description */}

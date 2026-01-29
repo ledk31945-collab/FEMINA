@@ -88,14 +88,14 @@ const Checkout = () => {
       message += `\n*المنتجات:*\n`;
       
       cart.forEach((item, index) => {
-        message += `${index + 1}. ${item.name_ar} × ${item.quantity} = ${(item.price * item.quantity).toFixed(2)} ر.س\n`;
+        message += `${index + 1}. ${item.name_ar} × ${item.quantity} = ${(item.price * item.quantity).toFixed(2)} MUR\n`;
       });
       
-      message += `\n*المجموع الجزئي:* ${getSubtotal().toFixed(2)} ر.س\n`;
+      message += `\n*المجموع الجزئي:* ${getSubtotal().toFixed(2)} MUR\n`;
       if (coupon) {
-        message += `*الخصم (${coupon.code}):* -${getDiscount().toFixed(2)} ر.س\n`;
+        message += `*الخصم (${coupon.code}):* -${getDiscount().toFixed(2)} MUR\n`;
       }
-      message += `*الإجمالي:* ${getTotal().toFixed(2)} ر.س\n\n`;
+      message += `*الإجمالي:* ${getTotal().toFixed(2)} MUR\n\n`;
       message += `شكراً لتسوقك معنا! 💕`;
 
       const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
@@ -228,7 +228,7 @@ const Checkout = () => {
                 {cart.map(item => (
                   <div key={item.id} className="flex justify-between text-sm" data-testid={`summary-item-${item.id}`}>
                     <span className="text-gray-600">{item.name_ar} x{item.quantity}</span>
-                    <span className="font-medium">{(item.price * item.quantity).toFixed(2)} ر.س</span>
+                    <span className="font-medium">{(item.price * item.quantity).toFixed(2)} MUR</span>
                   </div>
                 ))}
               </div>
@@ -236,19 +236,19 @@ const Checkout = () => {
               <div className="space-y-3 mb-6 pb-6 border-b border-gray-200">
                 <div className="flex justify-between text-gray-600">
                   <span>المجموع الجزئي</span>
-                  <span data-testid="summary-subtotal">{getSubtotal().toFixed(2)} ر.س</span>
+                  <span data-testid="summary-subtotal">{getSubtotal().toFixed(2)} MUR</span>
                 </div>
                 {coupon && (
                   <div className="flex justify-between text-green-600">
                     <span>الخصم ({coupon.code})</span>
-                    <span data-testid="summary-discount">-{getDiscount().toFixed(2)} ر.س</span>
+                    <span data-testid="summary-discount">-{getDiscount().toFixed(2)} MUR</span>
                   </div>
                 )}
               </div>
 
               <div className="flex justify-between text-2xl font-bold">
                 <span>الإجمالي</span>
-                <span className="text-pink-600" data-testid="summary-total">{getTotal().toFixed(2)} ر.س</span>
+                <span className="text-pink-600" data-testid="summary-total">{getTotal().toFixed(2)} MUR</span>
               </div>
             </div>
           </div>

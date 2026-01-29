@@ -72,7 +72,7 @@ const Cart = () => {
                 <div className="flex-1">
                   <h3 className="font-bold text-lg mb-1">{item.name_ar}</h3>
                   <p className="text-sm text-gray-500 mb-3">{item.name}</p>
-                  <p className="text-xl font-bold text-pink-600">{item.price} ر.س</p>
+                  <p className="text-xl font-bold text-pink-600">{item.price} MUR</p>
                 </div>
                 <div className="flex flex-col items-end justify-between">
                   <Button
@@ -161,19 +161,19 @@ const Cart = () => {
               <div className="space-y-3 mb-6 pb-6 border-b border-gray-200">
                 <div className="flex justify-between text-gray-600">
                   <span>المجموع الجزئي</span>
-                  <span data-testid="subtotal">{getSubtotal().toFixed(2)} ر.س</span>
+                  <span data-testid="subtotal">{getSubtotal().toFixed(2)} MUR</span>
                 </div>
                 {coupon && (
                   <div className="flex justify-between text-green-600">
                     <span>الخصم</span>
-                    <span data-testid="discount">-{getDiscount().toFixed(2)} ر.س</span>
+                    <span data-testid="discount">-{getDiscount().toFixed(2)} MUR</span>
                   </div>
                 )}
               </div>
 
               <div className="flex justify-between text-xl font-bold mb-6">
                 <span>الإجمالي</span>
-                <span className="text-pink-600" data-testid="total">{getTotal().toFixed(2)} ر.س</span>
+                <span className="text-pink-600" data-testid="total">{getTotal().toFixed(2)} MUR</span>
               </div>
 
               <Button

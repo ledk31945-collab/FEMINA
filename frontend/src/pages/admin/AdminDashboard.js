@@ -128,7 +128,7 @@ const AdminDashboard = () => {
               <h3 className="text-gray-600">الإيرادات</h3>
               <Tag className="w-8 h-8 text-pink-600" />
             </div>
-            <p className="text-3xl font-bold" data-testid="revenue-amount">{stats.revenue} ر.س</p>
+            <p className="text-3xl font-bold" data-testid="revenue-amount">{stats.revenue} MUR</p>
           </div>
         </div>
 

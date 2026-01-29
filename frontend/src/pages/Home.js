@@ -182,7 +182,7 @@ const Home = () => {
                             <span className="text-xs text-gray-400">({product.reviews_count})</span>
                           </div>
                         )}
-                        <p className="text-xl font-bold text-pink-600">{product.price} ر.س</p>
+                        <p className="text-xl font-bold text-pink-600">{product.price} MUR</p>
                       </div>
                     </div>
                   </Link>
