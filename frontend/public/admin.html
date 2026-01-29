@@ -1024,34 +1024,137 @@
                     }
                 }
 
-                // Sort by date (newest first)
-                allReviews.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                // Get pinned/deleted reviews from localStorage
+                const reviewsData = JSON.parse(localStorage.getItem('feminaReviewsData') || '{}');
+                const deletedReviews = reviewsData.deleted || [];
+                const pinnedReviews = reviewsData.pinned || [];
+
+                // Filter out deleted reviews
+                allReviews = allReviews.filter(review => !deletedReviews.includes(review.id));
+
+                // Sort: pinned first, then by date
+                allReviews.sort((a, b) => {
+                    const aIsPinned = pinnedReviews.includes(a.id);
+                    const bIsPinned = pinnedReviews.includes(b.id);
+                    if (aIsPinned && !bIsPinned) return -1;
+                    if (!aIsPinned && bIsPinned) return 1;
+                    return new Date(b.created_at) - new Date(a.created_at);
+                });
 
                 if (allReviews.length === 0) {
                     container.innerHTML = '<div class="empty-state"><p>لا توجد تقييمات بعد</p></div>';
                     return;
                 }
 
-                container.innerHTML = allReviews.map(review => `
-                    <div class="order-card">
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
-                            <div>
-                                <h3>${review.customer_name}</h3>
-                                <p style="color: #6B7280; margin-top: 5px;">${review.productName}</p>
+                container.innerHTML = allReviews.map(review => {
+                    const isPinned = pinnedReviews.includes(review.id);
+                    return `
+                        <div class="order-card">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    ${isPinned ? '<span class="pinned-badge">📌 مثبت</span>' : ''}
+                                    <h3>${review.customer_name}</h3>
+                                    <p style="color: #6B7280; margin-top: 5px;">${review.productName}</p>
+                                </div>
+                                <div style="color: #FCD34D; font-size: 20px;">
+                                    ${'⭐'.repeat(review.rating)}
+                                </div>
                             </div>
-                            <div style="color: #FCD34D; font-size: 20px;">
-                                ${'⭐'.repeat(review.rating)}
+                            <p style="color: #4B5563; line-height: 1.6;">${review.comment}</p>
+                            <p style="color: #9CA3AF; font-size: 12px; margin-top: 10px;">
+                                ${new Date(review.created_at).toLocaleDateString('ar-SA')}
+                            </p>
+                            <div class="review-actions">
+                                <button class="btn-pin ${isPinned ? 'pinned' : ''}" onclick="togglePinReview('${review.id}')">
+                                    ${isPinned ? '📌 إلغاء التثبيت' : '📌 تثبيت'}
+                                </button>
+                                <button class="btn-delete-review" onclick="deleteReview('${review.id}')">
+                                    ✖ حذف
+                                </button>
                             </div>
                         </div>
-                        <p style="color: #4B5563; line-height: 1.6;">${review.comment}</p>
-                        <p style="color: #9CA3AF; font-size: 12px; margin-top: 10px;">
-                            ${new Date(review.created_at).toLocaleDateString('ar-SA')}
-                        </p>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             } catch (error) {
                 console.error('Error loading reviews:', error);
                 container.innerHTML = '<div class="empty-state"><p>حدث خطأ في تحميل التقييمات</p></div>';
+            }
+        }
+
+        // Get Order Status Icon
+        function getOrderStatusIcon(status) {
+            const icons = {
+                'completed': '✔',
+                'processing': '⏳',
+                'incomplete': '⚠️',
+                'cancelled': '✖',
+                'new': '🆕'
+            };
+            return icons[status] || icons.new;
+        }
+
+        // Update Order Status
+        function updateOrderStatus(orderIndex, newStatus) {
+            try {
+                // Get orders from localStorage
+                const localOrders = JSON.parse(localStorage.getItem('feminaOrders') || '[]');
+                
+                if (localOrders[orderIndex]) {
+                    localOrders[orderIndex].status = newStatus;
+                    localStorage.setItem('feminaOrders', JSON.stringify(localOrders));
+                }
+
+                // Reload orders to show updated status
+                loadOrders();
+            } catch (error) {
+                console.error('Error updating order status:', error);
+                alert('حدث خطأ في تحديث الحالة');
+            }
+        }
+
+        // Toggle Pin Review
+        function togglePinReview(reviewId) {
+            try {
+                const reviewsData = JSON.parse(localStorage.getItem('feminaReviewsData') || '{}');
+                const pinnedReviews = reviewsData.pinned || [];
+                
+                const index = pinnedReviews.indexOf(reviewId);
+                if (index > -1) {
+                    pinnedReviews.splice(index, 1);
+                } else {
+                    pinnedReviews.push(reviewId);
+                }
+                
+                reviewsData.pinned = pinnedReviews;
+                localStorage.setItem('feminaReviewsData', JSON.stringify(reviewsData));
+                
+                loadReviews();
+            } catch (error) {
+                console.error('Error toggling pin:', error);
+                alert('حدث خطأ');
+            }
+        }
+
+        // Delete Review
+        function deleteReview(reviewId) {
+            if (!confirm('هل أنت متأكد من حذف هذا التقييم نهائياً؟')) return;
+            
+            try {
+                const reviewsData = JSON.parse(localStorage.getItem('feminaReviewsData') || '{}');
+                const deletedReviews = reviewsData.deleted || [];
+                
+                if (!deletedReviews.includes(reviewId)) {
+                    deletedReviews.push(reviewId);
+                }
+                
+                reviewsData.deleted = deletedReviews;
+                localStorage.setItem('feminaReviewsData', JSON.stringify(reviewsData));
+                
+                loadReviews();
+                updateStats();
+            } catch (error) {
+                console.error('Error deleting review:', error);
+                alert('حدث خطأ في حذف التقييم');
             }
         }
 
