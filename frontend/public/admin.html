@@ -927,6 +927,62 @@
             }
         }
 
+        // Load Reviews
+        async function loadReviews() {
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = '<div class="loading">جاري التحميل...</div>';
+
+            try {
+                const productsRes = await fetch(`${API_URL}/products`);
+                const products = await productsRes.json();
+
+                let allReviews = [];
+                for (const product of products) {
+                    try {
+                        const reviewsRes = await fetch(`${API_URL}/products/${product.id}/reviews`);
+                        if (reviewsRes.ok) {
+                            const reviews = await reviewsRes.json();
+                            reviews.forEach(review => {
+                                review.productName = product.name_ar;
+                            });
+                            allReviews = [...allReviews, ...reviews];
+                        }
+                    } catch (error) {
+                        console.error(`Error loading reviews for product ${product.id}:`, error);
+                    }
+                }
+
+                // Sort by date (newest first)
+                allReviews.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+                if (allReviews.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><p>لا توجد تقييمات بعد</p></div>';
+                    return;
+                }
+
+                container.innerHTML = allReviews.map(review => `
+                    <div class="order-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h3>${review.customer_name}</h3>
+                                <p style="color: #6B7280; margin-top: 5px;">${review.productName}</p>
+                            </div>
+                            <div style="color: #FCD34D; font-size: 20px;">
+                                ${'⭐'.repeat(review.rating)}
+                            </div>
+                        </div>
+                        <p style="color: #4B5563; line-height: 1.6;">${review.comment}</p>
+                        <p style="color: #9CA3AF; font-size: 12px; margin-top: 10px;">
+                            ${new Date(review.created_at).toLocaleDateString('ar-SA')}
+                        </p>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading reviews:', error);
+                container.innerHTML = '<div class="empty-state"><p>حدث خطأ في تحميل التقييمات</p></div>';
+            }
+        }
+
         // Initialize on load
         if (authToken) {
             document.getElementById('loginPage').style.display = 'none';
