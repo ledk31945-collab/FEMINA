@@ -1108,8 +1108,13 @@
                     localStorage.setItem('feminaOrders', JSON.stringify(localOrders));
                 }
 
-                // Reload orders to show updated status
-                loadOrders();
+                // Update icon directly without reloading
+                const iconElement = document.getElementById(`status-icon-${orderIndex}`);
+                if (iconElement) {
+                    iconElement.textContent = getOrderStatusIcon(newStatus);
+                }
+                
+                console.log(`Order ${orderIndex} status updated to ${newStatus}`);
             } catch (error) {
                 console.error('Error updating order status:', error);
                 alert('حدث خطأ في تحديث الحالة');
