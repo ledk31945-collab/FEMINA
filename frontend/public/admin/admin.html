@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - Femina Glow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FCE7F3 0%, #FFFFFF 100%);
+            min-height: 100vh;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(190, 24, 93, 0.15);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #BE185D, #EC4899);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        h1 {
+            text-align: center;
+            color: #BE185D;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #BE185D;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #BE185D;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(190, 24, 93, 0.25);
+        }
+
+        button:hover {
+            background: #9D174D;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(190, 24, 93, 0.35);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header h2 {
+            color: #BE185D;
+            font-size: 28px;
+        }
+
+        .logout-btn {
+            width: auto;
+            padding: 10px 25px;
+            background: #EF4444;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            border-color: #BE185D;
+            color: #BE185D;
+        }
+
+        .tab.active {
+            background: #BE185D;
+            color: white;
+            border-color: #BE185D;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #FCE7F3, #FDF2F8);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #FBCFE8;
+        }
+
+        .stat-card h3 {
+            color: #9D174D;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #BE185D;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: #F3F4F6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #9CA3AF;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h4 {
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            color: #BE185D;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+            flex: 1;
+        }
+
+        .btn-edit {
+            background: #3B82F6;
+        }
+
+        .btn-delete {
+            background: #EF4444;
+        }
+
+        .orders-list, .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .order-card, .review-card {
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .order-card:hover, .review-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-status {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-new { background: #FEE2E2; color: #991B1B; }
+        .status-processing { background: #FEF3C7; color: #92400E; }
+        .status-completed { background: #D1FAE5; color: #065F46; }
+
+        .order-items {
+            background: #F9FAFB;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #BE185D;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            color: #BE185D;
+            font-size: 24px;
+        }
+
+        .close-modal {
+            background: none;
+            width: auto;
+            padding: 0;
+            font-size: 28px;
+            color: #9CA3AF;
+            cursor: pointer;
+        }
+
+        .stars {
+            color: #FCD34D;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9CA3AF;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .tabs {
+                gap: 5px;
+            }
+
+            .tab {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .login-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="logo">FG</div>
+            <h1>لوحة التحكم</h1>
+            <div class="form-group">
+                <label>اسم المستخدم</label>
+                <input type="text" id="username" placeholder="admin">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password" placeholder="admin123">
+            </div>
+            <button onclick="login()">تسجيل الدخول</button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="header">
+            <h2>لوحة التحكم - Femina Glow</h2>
+            <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('stats')">الإحصائيات</div>
+            <div class="tab" onclick="switchTab('products')">المنتجات</div>
+            <div class="tab" onclick="switchTab('orders')">الطلبات</div>
+            <div class="tab" onclick="switchTab('reviews')">التقييمات</div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div id="stats-tab" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>إجمالي المنتجات</h3>
+                    <div class="number" id="totalProducts">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>إجمالي الطلبات</h3>
+                    <div class="number" id="totalOrders">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>طلبات جديدة</h3>
+                    <div class="number" id="newOrders">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>التقييمات</h3>
+                    <div class="number" id="totalReviews">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products-tab" class="tab-content">
+            <button onclick="showAddProductModal()" style="margin-bottom: 20px;">إضافة منتج جديد</button>
+            <div id="productsContainer" class="products-grid"></div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders-tab" class="tab-content">
+            <div id="ordersContainer" class="orders-list"></div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="reviews-tab" class="tab-content">
+            <div id="reviewsContainer" class="reviews-list"></div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة منتج جديد</h3>
+                <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>اسم المنتج (عربي)</label>
+                <input type="text" id="productNameAr" placeholder="شامبو مغذي">
+            </div>
+            <div class="form-group">
+                <label>اسم المنتج (إنجليزي)</label>
+                <input type="text" id="productName" placeholder="Nourishing Shampoo">
+            </div>
+            <div class="form-group">
+                <label>الوصف (عربي)</label>
+                <textarea id="productDescAr" rows="3" placeholder="وصف المنتج بالعربي"></textarea>
+            </div>
+            <div class="form-group">
+                <label>الوصف (إنجليزي)</label>
+                <textarea id="productDesc" rows="3" placeholder="Product description in English"></textarea>
+            </div>
+            <div class="form-group">
+                <label>السعر (ريال)</label>
+                <input type="number" id="productPrice" placeholder="89.99" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>الفئة</label>
+                <select id="productCategory">
+                    <option value="hair">العناية بالشعر</option>
+                    <option value="body">العناية بالجسم</option>
+                    <option value="skin">العناية بالبشرة</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>رابط الصورة</label>
+                <input type="text" id="productImage" placeholder="https://...">
+            </div>
+            <button onclick="saveProduct()">حفظ المنتج</button>
+            <input type="hidden" id="editProductId">
+        </div>
+    </div>
+
+    <script>
+        // Initialize data in localStorage
+        function initializeData() {
+            if (!localStorage.getItem('feminaProducts')) {
+                localStorage.setItem('feminaProducts', JSON.stringify([
+                    {
+                        id: '1',
+                        nameAr: 'شامبو مغذي',
+                        name: 'Nourishing Shampoo',
+                        descAr: 'شامبو مغذي عميق للحصول على شعر صحي ولامع',
+                        desc: 'Deep nourishing shampoo for healthy hair',
+                        price: 89.99,
+                        category: 'hair',
+                        image: 'https://images.unsplash.com/photo-1747858989102-cca0f4dc4a11?w=400'
+                    }
+                ]));
+            }
+            if (!localStorage.getItem('feminaOrders')) {
+                localStorage.setItem('feminaOrders', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('feminaReviews')) {
+                localStorage.setItem('feminaReviews', JSON.stringify([]));
+            }
+        }
+
+        // Login
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'admin' && password === 'admin123') {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                loadDashboard();
+            } else {
+                alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+            }
+        }
+
+        // Logout
+        function logout() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').classList.remove('active');
+        }
+
+        // Switch Tab
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            if (tabName === 'products') loadProducts();
+            else if (tabName === 'orders') loadOrders();
+            else if (tabName === 'reviews') loadReviews();
+        }
+
+        // Load Dashboard
+        function loadDashboard() {
+            initializeData();
+            updateStats();
+            loadProducts();
+        }
+
+        // Update Stats
+        function updateStats() {
+            const products = JSON.parse(localStorage.getItem('feminaProducts') || '[]');
+            const orders = JSON.parse(localStorage.getItem('feminaOrders') || '[]');
+            const reviews = JSON.parse(localStorage.getItem('feminaReviews') || '[]');
+
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalOrders').textContent = orders.length;
+            document.getElementById('newOrders').textContent = orders.filter(o => o.status === 'new').length;
+            document.getElementById('totalReviews').textContent = reviews.length;
+        }
+
+        // Load Products
+        function loadProducts() {
+            const products = JSON.parse(localStorage.getItem('feminaProducts') || '[]');
+            const container = document.getElementById('productsContainer');
+
+            if (products.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>لا توجد منتجات بعد</p></div>';
+                return;
+            }
+
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">📦</div>
+                    <div class="product-info">
+                        <h4>${product.nameAr}</h4>
+                        <div class="product-price">${product.price} ر.س</div>
+                        <div class="product-actions">
+                            <button class="btn-small btn-edit" onclick="editProduct('${product.id}')">تعديل</button>
+                            <button class="btn-small btn-delete" onclick="deleteProduct('${product.id}')">حذف</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add/Edit Product Modal
+        function showAddProductModal() {
+            document.getElementById('modalTitle').textContent = 'إضافة منتج جديد';
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productNameAr').value = '';
+            document.getElementById('productName').value = '';
+            document.getElementById('productDescAr').value = '';
+            document.getElementById('productDesc').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productCategory').value = 'hair';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function editProduct(id) {
+            const products = JSON.parse(localStorage.getItem('feminaProducts') || '[]');
+            const product = products.find(p => p.id === id);
+            
+            if (product) {
+                document.getElementById('modalTitle').textContent = 'تعديل المنتج';
+                document.getElementById('editProductId').value = id;
+                document.getElementById('productNameAr').value = product.nameAr;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productDescAr').value = product.descAr;
+                document.getElementById('productDesc').value = product.desc;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productImage').value = product.image || '';
+                document.getElementById('productModal').classList.add('active');
+            }
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function saveProduct() {
+            const id = document.getElementById('editProductId').value || Date.now().toString();
+            const product = {
+                id: id,
+                nameAr: document.getElementById('productNameAr').value,
+                name: document.getElementById('productName').value,
+                descAr: document.getElementById('productDescAr').value,
+                desc: document.getElementById('productDesc').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                category: document.getElementById('productCategory').value,
+                image: document.getElementById('productImage').value
+            };
+
+            let products = JSON.parse(localStorage.getItem('feminaProducts') || '[]');
+            const index = products.findIndex(p => p.id === id);
+            
+            if (index >= 0) {
+                products[index] = product;
+            } else {
+                products.push(product);
+            }
+
+            localStorage.setItem('feminaProducts', JSON.stringify(products));
+            closeProductModal();
+            loadProducts();
+            updateStats();
+            alert('تم حفظ المنتج بنجاح');
+        }
+
+        function deleteProduct(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                let products = JSON.parse(localStorage.getItem('feminaProducts') || '[]');
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('feminaProducts', JSON.stringify(products));
+                loadProducts();
+                updateStats();
+            }
+        }
+
+        // Load Orders
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('feminaOrders') || '[]');
+            const container = document.getElementById('ordersContainer');
+
+            if (orders.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>لا توجد طلبات بعد</p></div>';
+                return;
+            }
+
+            container.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <h3>${order.customerName}</h3>
+                            <p style="color: #6B7280; margin-top: 5px;">${order.phone}</p>
+                            <p style="color: #9CA3AF; font-size: 12px; margin-top: 5px;">${new Date(order.date).toLocaleDateString('ar-SA')}</p>
+                        </div>
+                        <span class="order-status status-${order.status}">${getStatusText(order.status)}</span>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span>${item.nameAr} × ${item.quantity}</span>
+                                <span>${(item.price * item.quantity).toFixed(2)} ر.س</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div><strong>العنوان:</strong> ${order.address}</div>
+                    ${order.notes ? `<div style="margin-top: 10px;"><strong>ملاحظات:</strong> ${order.notes}</div>` : ''}
+                    <div class="order-total">الإجمالي: ${order.total.toFixed(2)} ر.س</div>
+                </div>
+            `).join('');
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'new': 'جديد',
+                'processing': 'قيد التنفيذ',
+                'completed': 'مكتمل'
+            };
+            return statusMap[status] || status;
+        }
+
+        // Load Reviews
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('feminaReviews') || '[]');
+            const container = document.getElementById('reviewsContainer');
+
+            if (reviews.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>لا توجد تقييمات بعد</p></div>';
+                return;
+            }
+
+            container.innerHTML = reviews.map(review => `
+                <div class="review-card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <div>
+                            <h4>${review.customerName}</h4>
+                            <p style="color: #6B7280; font-size: 14px;">${review.productName}</p>
+                        </div>
+                        <span class="stars">${'⭐'.repeat(review.rating)}</span>
+                    </div>
+                    <p style="color: #4B5563; line-height: 1.6;">${review.comment}</p>
+                    <p style="color: #9CA3AF; font-size: 12px; margin-top: 10px;">${new Date(review.date).toLocaleDateString('ar-SA')}</p>
+                </div>
+            `).join('');
+        }
+
+        // Initialize on page load
+        initializeData();
+    </script>
+</body>
+</html>
