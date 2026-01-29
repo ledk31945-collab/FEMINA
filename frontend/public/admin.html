@@ -965,15 +965,15 @@
                 }
 
                 container.innerHTML = allOrders.map((order, index) => `
-                    <div class="order-card">
+                    <div class="order-card" id="order-${index}">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
                             <div>
                                 <h3>${order.customer_name || order.customerName}</h3>
                                 <p style="color: #6B7280; margin-top: 5px;">${order.phone}</p>
                             </div>
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <span style="font-size: 24px;">${getOrderStatusIcon(order.status || 'new')}</span>
-                                <select class="status-select" onchange="updateOrderStatus(${index}, this.value)">
+                                <span style="font-size: 32px;" id="status-icon-${index}">${getOrderStatusIcon(order.status || 'new')}</span>
+                                <select class="status-select" onchange="updateOrderStatus(${index}, this.value)" id="status-select-${index}">
                                     <option value="new" ${(order.status || 'new') === 'new' ? 'selected' : ''}>جديد</option>
                                     <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>مكتمل</option>
                                     <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>قيد التنفيذ</option>
